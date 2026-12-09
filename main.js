@@ -843,7 +843,9 @@ function tryLocare(data,name){
         const details=document.createElement("details");
         details.open=true;
         const summary=document.createElement("summary");
-        summary.innerHTML="<input type='checkbox' checked oninput='blockcheck(event)'><input type='color' oninput='blockcolor(event)'>"+name;
+//        summary.innerHTML="<input type='checkbox' checked oninput='blockcheck(event)'><input type='color' oninput='blockcolor(event)'>"+name;
+        summary.innerHTML="<input type='checkbox' checked oninput='blockcheck(event)'><input type='color' oninput='blockcolor(event)'>";
+        summary.appendChild(document.createTextNode(name));
         details.appendChild(summary);
         document.getElementById("dlg_locare").appendChild(details);
 //        const triplets=[];
@@ -859,7 +861,10 @@ function tryLocare(data,name){
                 const div=document.createElement("div");
                 div.dataset.type="lines";
                 div.dataset.index=lines.length;
-                div.innerHTML="<input type='checkbox' checked oninput='docheck(event)'><input type='color' value='#000000' oninput='docolor(event)'>"+o.properties.name;
+                div.innerHTML="<input type='checkbox' checked oninput='docheck(event)'><input type='color' value='#000000' oninput='docolor(event)'>";//+o.properties.name;
+                div.appendChild(document.createTextNode(o.properties.name));
+                if(o.properties.description)
+                    div.title=o.properties.description;
                 details.appendChild(div);
                 lines.push(line);
             }
@@ -869,7 +874,10 @@ function tryLocare(data,name){
                 const div=document.createElement("div");
                 div.dataset.type="sphere";
                 div.dataset.index=spheres.length;
-                div.innerHTML="<input type='checkbox' checked oninput='docheck(event)'><input type='color' value='#00FF00' oninput='docolor(event)'>"+o.properties.name;
+                div.innerHTML="<input type='checkbox' checked oninput='docheck(event)'><input type='color' value='#00FF00' oninput='docolor(event)'>";//+o.properties.name;
+                div.appendChild(document.createTextNode(o.properties.name));
+                if(o.properties.description)
+                    div.title=o.properties.description;
                 details.appendChild(div);
                 spheres.push(sphere);
             }
@@ -892,7 +900,10 @@ function tryLocare(data,name){
                 const div=document.createElement("div");
                 div.dataset.type="lines";
                 div.dataset.index=lines.length;
-                div.innerHTML="<input type='checkbox' checked oninput='docheck(event)'><input type='color' value='#000000' oninput='docolor(event)'>"+o.properties.name;
+                div.innerHTML="<input type='checkbox' checked oninput='docheck(event)'><input type='color' value='#000000' oninput='docolor(event)'>";//+o.properties.name;
+                div.appendChild(document.createTextNode(o.properties.name));
+                if(o.properties.description)
+                    div.title=o.properties.description;
                 details.appendChild(div);
                 lines.push(poly);
             }
