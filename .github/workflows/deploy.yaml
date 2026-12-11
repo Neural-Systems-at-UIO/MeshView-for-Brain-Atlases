@@ -26,6 +26,6 @@ jobs:
       - name: Redeploy
         run: >
           curl --fail-with-body
-          --header "Authorization: Bearer ${{ secrets.RANCHER_BEARER }}"
+          --header "Authorization: Bearer ${{ secrets.G_RANCHER }}"
           --data "{}"
           ${{ secrets.RANCHER_REDEPLOY }}
