@@ -1,0 +1,31 @@
+on:
+  push:
+    branches: 
+      - deploy
+
+jobs:
+  docker-rancher:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v6
+      - name: Build number
+        run: echo -n ${{ github.RUN_NUMBER }} > buildnum.txt
+      - name: Login
+        uses: docker/login-action@v4
+        with:
+          registry: ${{ secrets.DOCKER_REGISTRY }}
+          username: ${{ secrets.ROBOT_USERNAME }}
+          password: ${{ secrets.ROBOT_TOKEN }}
+      - name: Build and push
+        uses: docker/build-push-action@v7
+        with:
+          context: .
+          push: true
+          tags: ${{ secrets.DOCKER_REGISTRY }}/${{ secrets.DOCKER_TAG }}
+      - name: Redeploy
+        run: >
+          curl --fail-with-body
+          --header "Authorization: Bearer ${{ secrets.RANCHER_BEARER }}"
+          --data "{}"
+          ${{ secrets.RANCHER_REDEPLOY }}
